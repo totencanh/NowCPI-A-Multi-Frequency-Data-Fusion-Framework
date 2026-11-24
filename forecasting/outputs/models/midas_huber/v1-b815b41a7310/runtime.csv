@@ -1,2 +1,2 @@
 model,fit_predict_seconds,failed_folds,ineligible_folds,completed_folds,max_fit_predict_seconds,max_rss_kb,script_wall_seconds,strict_vintage_available
-midas_huber,14.293751645000611,0,1,130,0.21295207000002847,141196,72.782,False
+midas_huber,13.831383691000497,0,1,130,0.19486734200006595,138660,69.13,False

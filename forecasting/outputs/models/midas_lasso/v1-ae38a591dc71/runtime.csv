@@ -1,2 +1,2 @@
 model,fit_predict_seconds,failed_folds,ineligible_folds,completed_folds,max_fit_predict_seconds,max_rss_kb,script_wall_seconds,strict_vintage_available
-midas_lasso,6.90736290699931,0,1,130,0.1385092909999912,141196,72.782,False
+midas_lasso,6.823627382999689,0,1,130,0.11505100499994114,138660,69.13,False

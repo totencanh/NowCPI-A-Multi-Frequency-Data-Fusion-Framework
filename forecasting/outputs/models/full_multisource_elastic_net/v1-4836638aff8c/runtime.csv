@@ -1,2 +1,2 @@
 model,fit_predict_seconds,failed_folds,ineligible_folds,completed_folds,max_fit_predict_seconds,max_rss_kb,script_wall_seconds,strict_vintage_available
-full_multisource_elastic_net,22.228734861000476,0,0,131,0.29535023000005367,141196,72.782,False
+full_multisource_elastic_net,21.247853172000305,0,0,131,0.2575268299999607,138660,69.13,False
