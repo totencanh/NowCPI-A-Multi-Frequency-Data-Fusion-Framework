@@ -20,6 +20,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +29,16 @@ OUTPUT_DIR = PROJECT_ROOT / "data" / "raw" / "nso_cpi_release_calendar"
 ARCHIVE_URL = "https://www.nso.gov.vn/en/cpi/"
 MIN_PERIOD = "2015-01"
 REQUEST_TIMEOUT = 30
+HTTP_RETRY = Retry(
+    total=4,
+    connect=4,
+    read=4,
+    status=4,
+    backoff_factor=1.0,
+    status_forcelist=(429, 500, 502, 503, 504, 522, 524),
+    allowed_methods=frozenset({"GET"}),
+    respect_retry_after_header=True,
+)
 VIETNAM_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 
 MONTHS = {
@@ -151,6 +163,9 @@ def parse_archive_page(page_html: str) -> list[dict]:
 def collect_calendar() -> list[dict]:
     session = requests.Session()
     session.headers.update({"User-Agent": "NowCPI research pipeline/1.0"})
+    retry_adapter = HTTPAdapter(max_retries=HTTP_RETRY)
+    session.mount("https://", retry_adapter)
+    session.mount("http://", retry_adapter)
     by_period: dict[str, dict] = {}
     found_oldest_period = False
 
