@@ -1,6 +1,6 @@
 {
-  "evaluation_run_id": "20261207T103710Z",
-  "generated_at_utc": "2026-12-07T10:37:11.378785+00:00",
+  "evaluation_run_id": "20261217T182155Z",
+  "generated_at_utc": "2026-12-17T18:21:56.302896+00:00",
   "primary_model": "full_multisource_ridge",
   "primary_model_version": "v1-5453af7ec997",
   "source_code_sha256": "b47427106493e24b1e4a8b02bfca36c862a09c7ecf7792bdc8e46ab828e102e5",
@@ -28,8 +28,8 @@
       "artifact_path": "models/ar1_ols/v1-5707ab52b182",
       "runtime_failures": 0,
       "ineligible_folds": 0,
-      "completed_folds": 131,
-      "fit_predict_seconds": 0.2560242840027058
+      "completed_folds": 133,
+      "fit_predict_seconds": 0.28781037999851833
     },
     {
       "model_name": "cpi_only_ridge",
@@ -41,8 +41,8 @@
       "artifact_path": "models/cpi_only_ridge/v1-7bd737c8e686",
       "runtime_failures": 0,
       "ineligible_folds": 0,
-      "completed_folds": 131,
-      "fit_predict_seconds": 0.26924063799742726
+      "completed_folds": 133,
+      "fit_predict_seconds": 0.29729434099954233
     },
     {
       "model_name": "u_midas_brent_ridge",
@@ -54,8 +54,8 @@
       "artifact_path": "models/u_midas_brent_ridge/v1-66bbe8414a96",
       "runtime_failures": 0,
       "ineligible_folds": 1,
-      "completed_folds": 130,
-      "fit_predict_seconds": 0.459015098999771
+      "completed_folds": 132,
+      "fit_predict_seconds": 0.5174648470001557
     },
     {
       "model_name": "ar_midas_ridge",
@@ -67,8 +67,8 @@
       "artifact_path": "models/ar_midas_ridge/v1-f1da36aad0b0",
       "runtime_failures": 0,
       "ineligible_folds": 1,
-      "completed_folds": 130,
-      "fit_predict_seconds": 0.49271332500075005
+      "completed_folds": 132,
+      "fit_predict_seconds": 0.5212575329999254
     },
     {
       "model_name": "midas_elastic_net",
@@ -80,8 +80,8 @@
       "artifact_path": "models/midas_elastic_net/v1-0a36666d0eab",
       "runtime_failures": 0,
       "ineligible_folds": 1,
-      "completed_folds": 130,
-      "fit_predict_seconds": 14.67374555700053
+      "completed_folds": 132,
+      "fit_predict_seconds": 16.379661716998726
     },
     {
       "model_name": "midas_lasso",
@@ -93,8 +93,8 @@
       "artifact_path": "models/midas_lasso/v1-ae38a591dc71",
       "runtime_failures": 0,
       "ineligible_folds": 1,
-      "completed_folds": 130,
-      "fit_predict_seconds": 7.022536631996445
+      "completed_folds": 132,
+      "fit_predict_seconds": 7.9752089659991725
     },
     {
       "model_name": "midas_huber",
@@ -106,8 +106,8 @@
       "artifact_path": "models/midas_huber/v1-b815b41a7310",
       "runtime_failures": 0,
       "ineligible_folds": 1,
-      "completed_folds": 130,
-      "fit_predict_seconds": 14.406797129001006
+      "completed_folds": 132,
+      "fit_predict_seconds": 16.362568319998672
     },
     {
       "model_name": "full_multisource_ridge",
@@ -119,8 +119,8 @@
       "artifact_path": "models/full_multisource_ridge/v1-5453af7ec997",
       "runtime_failures": 0,
       "ineligible_folds": 0,
-      "completed_folds": 131,
-      "fit_predict_seconds": 1.0220306200021696
+      "completed_folds": 133,
+      "fit_predict_seconds": 1.1577556830000049
     },
     {
       "model_name": "full_multisource_elastic_net",
@@ -132,8 +132,8 @@
       "artifact_path": "models/full_multisource_elastic_net/v1-4836638aff8c",
       "runtime_failures": 0,
       "ineligible_folds": 0,
-      "completed_folds": 131,
-      "fit_predict_seconds": 21.398683278001954
+      "completed_folds": 133,
+      "fit_predict_seconds": 24.812601293002672
     },
     {
       "model_name": "multisource_without_brent",
@@ -145,8 +145,8 @@
       "artifact_path": "models/multisource_without_brent/v1-87b35ae40c31",
       "runtime_failures": 0,
       "ineligible_folds": 1,
-      "completed_folds": 130,
-      "fit_predict_seconds": 0.4456371639998906
+      "completed_folds": 132,
+      "fit_predict_seconds": 0.5120586410002943
     },
     {
       "model_name": "multisource_without_usd_vnd",
@@ -157,9 +157,9 @@
       "hyperparameters": "{\"alpha\": 10.0, \"missingness_indicators\": true, \"omitted_source_group\": \"usd_vnd\"}",
       "artifact_path": "models/multisource_without_usd_vnd/v1-4f1a4b8c6ce1",
       "runtime_failures": 0,
-      "ineligible_folds": 131,
+      "ineligible_folds": 133,
       "completed_folds": 0,
-      "fit_predict_seconds": 0.15701006500285075
+      "fit_predict_seconds": 0.17061615299871846
     },
     {
       "model_name": "multisource_without_fuel",
@@ -170,9 +170,9 @@
       "hyperparameters": "{\"alpha\": 10.0, \"missingness_indicators\": true, \"omitted_source_group\": \"fuel\"}",
       "artifact_path": "models/multisource_without_fuel/v1-a864842e4d87",
       "runtime_failures": 0,
-      "ineligible_folds": 131,
+      "ineligible_folds": 133,
       "completed_folds": 0,
-      "fit_predict_seconds": 0.15381801000285122
+      "fit_predict_seconds": 0.16550699200001873
     },
     {
       "model_name": "multisource_without_iip",
@@ -183,9 +183,9 @@
       "hyperparameters": "{\"alpha\": 10.0, \"missingness_indicators\": true, \"omitted_source_group\": \"iip\"}",
       "artifact_path": "models/multisource_without_iip/v1-d5281683c0f6",
       "runtime_failures": 0,
-      "ineligible_folds": 131,
+      "ineligible_folds": 133,
       "completed_folds": 0,
-      "fit_predict_seconds": 0.14873568000257364
+      "fit_predict_seconds": 0.17020824800079026
     }
   ]
 }

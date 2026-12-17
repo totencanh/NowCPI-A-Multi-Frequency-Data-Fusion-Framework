@@ -35,11 +35,10 @@ Each collector wraps one source observation in a common event envelope:
   source, Kafka lineage, release time, ingestion time, and `available_at` next
   to the standardized measurement. Missing or invalid values are not imputed;
   invalid and out-of-scope events are persisted in topic-specific
-  `silver.*_rejected` tables. Only observation dates from 2025-01-01 through
-  the current Vietnam date are included in the curated observation tables.
-  PPI is excluded; monthly NSO IIP index is retained. Legacy annual World Bank
-  growth events are rejected. Silver does not pivot or
-  aggregate indicators.
+  `silver.*_rejected` tables. All valid historical observations are retained;
+  future-dated observations and invalid records are rejected. PPI is excluded;
+  monthly NSO IIP index is retained. Legacy annual World Bank growth events
+  are rejected. Silver does not pivot or aggregate indicators.
 - **Gold:** dbt publishes subject-specific analytical tables, monthly CPI
   labels, and a separate nowcasting feature table. The feature table uses
   target-month market-to-date observations and applies an `available_at`
@@ -50,10 +49,15 @@ Each collector wraps one source observation in a common event envelope:
   comparisons, and long-form daily market values. These reporting models do not
   imply that all sources are predictors in the current forecast.
 
-The current forecasting script reads the monthly CPI labels and daily Brent
-Gold tables through Trino. It predicts headline CPI MoM using 12 weekly Brent
-log returns in a Ridge U-MIDAS model. USD/VND, fuel, CPI components, and monthly
-IIP are currently dashboard/analysis inputs, not active production MIDAS predictors.
+The current forecasting script reads point-in-time Gold features and monthly
+CPI labels through Trino. Full multi-source Ridge is the primary production
+model; eligible inputs include lagged CPI, weekly Brent returns and monthly
+Brent, USD/VND, domestic fuel, monthly NSO IIP growth, and source-missingness
+indicators. AR-MIDAS, CPI-only, naive, and other estimators are comparisons or
+fallbacks. CPI components are retained for analysis and dashboards. Historical
+source vintages are incomplete, so the current model policy does not prove
+that each macro source improves historical forecast accuracy. Check the
+`nowcast_model` field in the result to identify the estimator used for a run.
 
 Do not combine observations at different frequencies before a temporal
 alignment policy is defined. Monthly NSO IIP is represented as an index, with

@@ -1,2 +1,2 @@
 model,fit_predict_seconds,failed_folds,ineligible_folds,completed_folds,max_fit_predict_seconds,max_rss_kb,script_wall_seconds,strict_vintage_available
-ar1_ols,0.2560242840027058,0,0,131,0.005971551000129693,138960,71.535,False
+ar1_ols,0.28781037999851833,0,0,133,0.006648542999982965,139856,81.383,False
