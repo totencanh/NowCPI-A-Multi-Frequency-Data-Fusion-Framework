@@ -1,0 +1,71 @@
+[
+  {
+    "schema_version": 1,
+    "event_id": "18074fcdea05cf3b291612c1438893072f1c07306cc9cbcf34e0ed5db5f97dab",
+    "source": "yahoo_finance",
+    "series_id": "brent_front_month",
+    "country": "VNM",
+    "observation_period": "2026-12-14T00:00:00",
+    "frequency": "daily",
+    "value": 84.77999877929688,
+    "unit": "USD/barrel",
+    "release_ts": null,
+    "ingested_at": "2026-12-16T15:55:58.321066+00:00",
+    "source_record_id": "brent_front_month:2026-12-14T00:00:00",
+    "raw_payload": {
+      "Date": "2026-12-14T00:00:00",
+      "Adj Close": 84.77999877929688,
+      "Close": 84.77999877929688,
+      "High": 86.16999816894531,
+      "Low": 84.44000244140625,
+      "Open": 84.5,
+      "Volume": 18209
+    }
+  },
+  {
+    "schema_version": 1,
+    "event_id": "dff9aba2b439824f89328baecbf5e5627be0506f558b3a117980c672ccb85f31",
+    "source": "yahoo_finance",
+    "series_id": "brent_front_month",
+    "country": "VNM",
+    "observation_period": "2026-12-15T00:00:00",
+    "frequency": "daily",
+    "value": 83.16999816894531,
+    "unit": "USD/barrel",
+    "release_ts": null,
+    "ingested_at": "2026-12-16T15:55:58.321263+00:00",
+    "source_record_id": "brent_front_month:2026-12-15T00:00:00",
+    "raw_payload": {
+      "Date": "2026-12-15T00:00:00",
+      "Adj Close": 83.16999816894531,
+      "Close": 83.16999816894531,
+      "High": 85.20999908447266,
+      "Low": 82.5999984741211,
+      "Open": 84.44000244140625,
+      "Volume": 18209
+    }
+  },
+  {
+    "schema_version": 1,
+    "event_id": "ccd54022590a7cb92e590e65407d09034d241e72c37ea77adc3cdbedc8ffb71f",
+    "source": "yahoo_finance",
+    "series_id": "brent_front_month",
+    "country": "VNM",
+    "observation_period": "2026-12-16T00:00:00",
+    "frequency": "daily",
+    "value": 84.05000305175781,
+    "unit": "USD/barrel",
+    "release_ts": null,
+    "ingested_at": "2026-12-16T15:55:58.321311+00:00",
+    "source_record_id": "brent_front_month:2026-12-16T00:00:00",
+    "raw_payload": {
+      "Date": "2026-12-16T00:00:00",
+      "Adj Close": 84.05000305175781,
+      "Close": 84.05000305175781,
+      "High": 84.2699966430664,
+      "Low": 81.68000030517578,
+      "Open": 81.95999908447266,
+      "Volume": 9963
+    }
+  }
+]

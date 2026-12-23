@@ -1,0 +1,140 @@
+[
+  {
+    "schema_version": 1,
+    "event_id": "ccd54022590a7cb92e590e65407d09034d241e72c37ea77adc3cdbedc8ffb71f",
+    "source": "yahoo_finance",
+    "series_id": "brent_front_month",
+    "country": "VNM",
+    "observation_period": "2026-12-16T00:00:00",
+    "frequency": "daily",
+    "value": 86.18000030517578,
+    "unit": "USD/barrel",
+    "release_ts": null,
+    "ingested_at": "2026-12-23T07:22:25.495164+00:00",
+    "source_record_id": "brent_front_month:2026-12-16T00:00:00",
+    "raw_payload": {
+      "Date": "2026-12-16T00:00:00",
+      "Adj Close": 86.18000030517578,
+      "Close": 86.18000030517578,
+      "High": 86.69999694824219,
+      "Low": 83.08000183105469,
+      "Open": 83.37000274658203,
+      "Volume": 18030
+    }
+  },
+  {
+    "schema_version": 1,
+    "event_id": "9d3f5e4c81775f14d472cb5048cdfac9d53116afaf74bd7f391c3fb9d22ea5a4",
+    "source": "yahoo_finance",
+    "series_id": "brent_front_month",
+    "country": "VNM",
+    "observation_period": "2026-12-17T00:00:00",
+    "frequency": "daily",
+    "value": 89.66000366210938,
+    "unit": "USD/barrel",
+    "release_ts": null,
+    "ingested_at": "2026-12-23T07:22:25.495218+00:00",
+    "source_record_id": "brent_front_month:2026-12-17T00:00:00",
+    "raw_payload": {
+      "Date": "2026-12-17T00:00:00",
+      "Adj Close": 89.66000366210938,
+      "Close": 89.66000366210938,
+      "High": 89.72000122070312,
+      "Low": 86.38999938964844,
+      "Open": 86.51000213623047,
+      "Volume": 22781
+    }
+  },
+  {
+    "schema_version": 1,
+    "event_id": "002abdf7db0c4fefab79f2ae05502bf9db277b7af7d6174be1a74ba9590e677e",
+    "source": "yahoo_finance",
+    "series_id": "brent_front_month",
+    "country": "VNM",
+    "observation_period": "2026-12-18T00:00:00",
+    "frequency": "daily",
+    "value": 90.0199966430664,
+    "unit": "USD/barrel",
+    "release_ts": null,
+    "ingested_at": "2026-12-23T07:22:25.495234+00:00",
+    "source_record_id": "brent_front_month:2026-12-18T00:00:00",
+    "raw_payload": {
+      "Date": "2026-12-18T00:00:00",
+      "Adj Close": 90.0199966430664,
+      "Close": 90.0199966430664,
+      "High": 90.66000366210938,
+      "Low": 88.47000122070312,
+      "Open": 89.0999984741211,
+      "Volume": 25534
+    }
+  },
+  {
+    "schema_version": 1,
+    "event_id": "5ca0e13cbf0f6fed9ff935f1f39839206f416396550f05b015980505d972cc76",
+    "source": "yahoo_finance",
+    "series_id": "brent_front_month",
+    "country": "VNM",
+    "observation_period": "2026-12-21T00:00:00",
+    "frequency": "daily",
+    "value": 90.61000061035156,
+    "unit": "USD/barrel",
+    "release_ts": null,
+    "ingested_at": "2026-12-23T07:22:25.495247+00:00",
+    "source_record_id": "brent_front_month:2026-12-21T00:00:00",
+    "raw_payload": {
+      "Date": "2026-12-21T00:00:00",
+      "Adj Close": 90.61000061035156,
+      "Close": 90.61000061035156,
+      "High": 90.9800033569336,
+      "Low": 89.37000274658203,
+      "Open": 90.66999816894531,
+      "Volume": 22233
+    }
+  },
+  {
+    "schema_version": 1,
+    "event_id": "69171b9e57c1cf57b1c9add5c4733f55a186187e3f36a0ba257af9eb2433d30b",
+    "source": "yahoo_finance",
+    "series_id": "brent_front_month",
+    "country": "VNM",
+    "observation_period": "2026-12-22T00:00:00",
+    "frequency": "daily",
+    "value": 93.9000015258789,
+    "unit": "USD/barrel",
+    "release_ts": null,
+    "ingested_at": "2026-12-23T07:22:25.495259+00:00",
+    "source_record_id": "brent_front_month:2026-12-22T00:00:00",
+    "raw_payload": {
+      "Date": "2026-12-22T00:00:00",
+      "Adj Close": 93.9000015258789,
+      "Close": 93.9000015258789,
+      "High": 94.19999694824219,
+      "Low": 90.12999725341797,
+      "Open": 90.80000305175781,
+      "Volume": 22233
+    }
+  },
+  {
+    "schema_version": 1,
+    "event_id": "cf52e727c6ed3d4d97127099b2e0062bb50c5b37123e3f1e74ee77688f007c96",
+    "source": "yahoo_finance",
+    "series_id": "brent_front_month",
+    "country": "VNM",
+    "observation_period": "2026-12-23T00:00:00",
+    "frequency": "daily",
+    "value": 89.87999725341797,
+    "unit": "USD/barrel",
+    "release_ts": null,
+    "ingested_at": "2026-12-23T07:22:25.495271+00:00",
+    "source_record_id": "brent_front_month:2026-12-23T00:00:00",
+    "raw_payload": {
+      "Date": "2026-12-23T00:00:00",
+      "Adj Close": 89.87999725341797,
+      "Close": 89.87999725341797,
+      "High": 91.4800033569336,
+      "Low": 89.83000183105469,
+      "Open": 91.44999694824219,
+      "Volume": 2411
+    }
+  }
+]

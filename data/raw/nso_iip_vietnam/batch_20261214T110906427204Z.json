@@ -1,0 +1,70 @@
+[
+  {
+    "schema_version": 1,
+    "event_id": "c53f68ea1f8d051f8674b3c4ce3a407255b26e69e008d47b10c04c925d06c5ab",
+    "source": "national_statistics_office_vietnam",
+    "series_id": "iip_total_index",
+    "country": "VNM",
+    "observation_period": "2026-10",
+    "frequency": "monthly",
+    "value": 103.56,
+    "unit": "index",
+    "release_ts": null,
+    "ingested_at": "2026-12-14T11:09:06.355801+00:00",
+    "source_record_id": "nso_iip_total_index:2026-10",
+    "raw_payload": {
+      "source_url": "https://nsdp.nso.gov.vn/GSO-chung/SDMXFiles/GSO/IIPVNM.xml",
+      "source_dataset": "NSDP IIPVNM",
+      "country_code": "VNM",
+      "series_selection": "first NSDP series (aggregate Industry)",
+      "series_dimensions": {
+        "DATA_DOMAIN": "IND",
+        "REF_AREA": "VN",
+        "INDICATOR": "AIP_ISIC4_IX",
+        "COUNTERPART_AREA": "_Z",
+        "FREQ": "M",
+        "BASE_PER": "2015",
+        "UNIT_MULT": "0"
+      },
+      "observation_attributes": {
+        "TIME_PERIOD": "2026-10",
+        "OBS_VALUE": "103.56"
+      },
+      "value_definition": "monthly industrial production index level"
+    }
+  },
+  {
+    "schema_version": 1,
+    "event_id": "a25ef0e25777a697d83310e72919d8e8a7a4aaaed5f6ecf3cb68bcd7340b3ad7",
+    "source": "national_statistics_office_vietnam",
+    "series_id": "iip_total_index",
+    "country": "VNM",
+    "observation_period": "2026-11",
+    "frequency": "monthly",
+    "value": 118.55,
+    "unit": "index",
+    "release_ts": null,
+    "ingested_at": "2026-12-14T11:09:06.355835+00:00",
+    "source_record_id": "nso_iip_total_index:2026-11",
+    "raw_payload": {
+      "source_url": "https://nsdp.nso.gov.vn/GSO-chung/SDMXFiles/GSO/IIPVNM.xml",
+      "source_dataset": "NSDP IIPVNM",
+      "country_code": "VNM",
+      "series_selection": "first NSDP series (aggregate Industry)",
+      "series_dimensions": {
+        "DATA_DOMAIN": "IND",
+        "REF_AREA": "VN",
+        "INDICATOR": "AIP_ISIC4_IX",
+        "COUNTERPART_AREA": "_Z",
+        "FREQ": "M",
+        "BASE_PER": "2015",
+        "UNIT_MULT": "0"
+      },
+      "observation_attributes": {
+        "TIME_PERIOD": "2026-11",
+        "OBS_VALUE": "118.55"
+      },
+      "value_definition": "monthly industrial production index level"
+    }
+  }
+]

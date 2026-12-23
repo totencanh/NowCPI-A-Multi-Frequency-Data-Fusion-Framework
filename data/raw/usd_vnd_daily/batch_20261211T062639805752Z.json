@@ -1,0 +1,145 @@
+[
+  {
+    "schema_version": 1,
+    "event_id": "2e2912b50afed021c103de70e57956f154121cb76d66c089df218e31ff19e30e",
+    "source": "frankfurter_v2",
+    "series_id": "usd_vnd",
+    "country": "VNM",
+    "observation_period": "2026-12-11",
+    "frequency": "daily",
+    "value": 26000.0,
+    "unit": "VND/USD",
+    "release_ts": null,
+    "ingested_at": "2026-12-11T06:26:39.641623+00:00",
+    "source_record_id": "usd_vnd:2026-12-11",
+    "raw_payload": {
+      "date": "2026-12-11",
+      "base": "USD",
+      "quote": "VND",
+      "rate": 26000,
+      "providers": [
+        {
+          "key": "BCRA",
+          "date": "2026-12-09",
+          "rate": 25975
+        },
+        {
+          "key": "BDI",
+          "date": "2026-12-10",
+          "rate": 25975
+        },
+        {
+          "key": "BI",
+          "date": "2026-12-11",
+          "rate": 26081
+        },
+        {
+          "key": "BNA",
+          "date": "2026-12-10",
+          "rate": 25967
+        },
+        {
+          "key": "BNM",
+          "date": "2026-12-11",
+          "rate": 26028
+        },
+        {
+          "key": "BOM",
+          "date": "2026-12-10",
+          "rate": 25834
+        },
+        {
+          "key": "CBC",
+          "date": "2026-11-30",
+          "rate": 25853
+        },
+        {
+          "key": "CBKKW",
+          "date": "2026-12-10",
+          "rate": 25783
+        },
+        {
+          "key": "CBM",
+          "date": "2026-12-10",
+          "rate": 259.9,
+          "excluded": true
+        },
+        {
+          "key": "CBR",
+          "date": "2026-12-11",
+          "rate": 25692
+        },
+        {
+          "key": "CBSL",
+          "date": "2026-12-11",
+          "rate": 26016
+        },
+        {
+          "key": "CBU",
+          "date": "2026-12-11",
+          "rate": 26012
+        },
+        {
+          "key": "LB",
+          "date": "2026-11-27",
+          "rate": 26092
+        },
+        {
+          "key": "MAS",
+          "date": "2026-12-10",
+          "rate": 25957
+        },
+        {
+          "key": "NB",
+          "date": "2026-12-10",
+          "rate": 26019
+        },
+        {
+          "key": "NBC",
+          "date": "2026-12-11",
+          "rate": 25860
+        },
+        {
+          "key": "NBK",
+          "date": "2026-12-11",
+          "rate": 25970
+        },
+        {
+          "key": "NBKR",
+          "date": "2026-12-05",
+          "rate": 26104
+        },
+        {
+          "key": "NBP",
+          "date": "2026-12-09",
+          "rate": 25955
+        },
+        {
+          "key": "NBRB",
+          "date": "2026-12-11",
+          "rate": 25989
+        },
+        {
+          "key": "NBT",
+          "date": "2026-12-11",
+          "rate": 26004
+        },
+        {
+          "key": "NBU",
+          "date": "2026-12-11",
+          "rate": 25987
+        },
+        {
+          "key": "RBA",
+          "date": "2026-12-11",
+          "rate": 26089
+        },
+        {
+          "key": "SAMA",
+          "date": "2026-12-11",
+          "rate": 26786
+        }
+      ]
+    }
+  }
+]

@@ -1,1 +1,7 @@
 model,unique_target_months,mae_pp,rmse_pp,directional_accuracy_pct,evaluation_mode,inferential_claim_allowed
+ar_midas_ridge,1,0.12992099340023114,0.12992099340023114,100.0,prospective_pipeline_observed_descriptive,False
+brent_only_u_midas,1,0.11095081499497386,0.11095081499497386,100.0,prospective_pipeline_observed_descriptive,False
+cpi_only_ridge,1,0.1707955836151028,0.1707955836151028,100.0,prospective_pipeline_observed_descriptive,False
+full_multisource_ridge,1,0.12924098267881892,0.12924098267881892,100.0,prospective_pipeline_observed_descriptive,False
+naive_last_cpi,1,0.4179614084083556,0.4179614084083556,100.0,prospective_pipeline_observed_descriptive,False
+selected:full_multisource_ridge,1,0.12924098267881892,0.12924098267881892,100.0,prospective_pipeline_observed_descriptive,False
