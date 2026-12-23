@@ -26,7 +26,8 @@ they are not part of the scheduled path.
   timestamps, Kafka coordinates, business keys, and payload hashes for lineage.
   Valid historical observations are retained; malformed or future-dated events
   are stored in rejection tables with reasons. The current IIP topic contains
-  annual industrial-activity observations; PPI is not part of the current flow.
+  monthly industrial-production (IIP) observations from NSO; PPI is not part
+  of the current flow.
 - dbt builds Gold subject tables, monthly nowcasting datasets, and
   Power BI-oriented daily/monthly marts. The actual grains remain separate.
 - Forecasting uses Full multi-source Ridge as the primary model for monthly
@@ -53,8 +54,10 @@ See `analytics/powerbi/README.md` for installation, connection parameters, and
 refresh instructions. Historical forecast metrics are pseudo-out-of-sample
 because archived publication-time vintages are unavailable.
 
-The latest verified full daily-pipeline run completed successfully on
-2026-10-17. CPI was available through 2026-07, so the model's one-step target
-was 2026-08. The current production policy uses Full multi-source Ridge when
-eligible, with AR-MIDAS as a comparison/fallback; see
-`forecasting/README.md` for the run cutoff and interpretation.
+The latest verified daily-pipeline run, `scheduled__2026-12-16T01:00:00+00:00`,
+completed successfully on 2026-12-17. The recorded CPI series was current
+through 2026-11, so its one-step target was 2026-12. The selected estimator
+was Full multi-source Ridge. That run recorded zero historical training
+origins with eligible macro-source features; therefore, model selection does
+not establish incremental predictive value from those sources. See
+`forecasting/README.md` and the run artifacts for cutoff and evaluation limits.

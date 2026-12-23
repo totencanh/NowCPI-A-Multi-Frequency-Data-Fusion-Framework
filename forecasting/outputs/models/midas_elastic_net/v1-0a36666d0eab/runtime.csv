@@ -1,2 +1,2 @@
 model,fit_predict_seconds,failed_folds,ineligible_folds,completed_folds,max_fit_predict_seconds,max_rss_kb,script_wall_seconds,strict_vintage_available
-midas_elastic_net,14.427594031999092,0,1,130,0.2512800630000811,138660,69.13,False
+midas_elastic_net,16.379661716998726,0,1,132,0.38385322199997063,139856,81.383,False

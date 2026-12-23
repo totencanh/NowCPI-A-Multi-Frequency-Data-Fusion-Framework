@@ -8,6 +8,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 
 def project_root() -> Path:
@@ -25,6 +27,16 @@ from ingestion import common as ingestion_common  # noqa: E402
 
 
 API_URL = "https://api.frankfurter.dev/v2/rates"
+HTTP_RETRY = Retry(
+    total=4,
+    connect=4,
+    read=4,
+    status=4,
+    backoff_factor=1.0,
+    status_forcelist=(429, 500, 502, 503, 504, 522, 524),
+    allowed_methods=frozenset({"GET"}),
+    respect_retry_after_header=True,
+)
 
 
 def main() -> int:
@@ -53,7 +65,11 @@ def main() -> int:
     if start_date > end_date:
         raise ValueError(f"Stored USD/VND period {start_date} is in the future")
 
-    response = requests.get(
+    session = requests.Session()
+    retry_adapter = HTTPAdapter(max_retries=HTTP_RETRY)
+    session.mount("https://", retry_adapter)
+    session.mount("http://", retry_adapter)
+    response = session.get(
         API_URL,
         params={
             "base": "USD",

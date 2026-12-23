@@ -69,7 +69,7 @@ NowCPI/
 
 ## Data flow
 
-1. Collectors retrieve CPI, CPI components, Brent, USD/VND, domestic fuel, and annual industrial activity from their respective sources. News is not currently collected.
+1. Collectors retrieve CPI, CPI components, Brent, USD/VND, domestic fuel, and monthly NSO industrial production (IIP) from their respective sources. News is not currently collected.
 2. Ingestion serializes source observations as JSON and publishes events to Kafka while retaining source metadata.
 3. Spark Structured Streaming consumes asynchronous events and stores the source-level records in the Bronze Delta layer on MinIO.
 4. Spark Silver processing validates schemas, handles timestamps and duplicate observations, and harmonizes units and frequencies while retaining source lineage.

@@ -39,7 +39,9 @@ appear in the audit file.
 
 If Yahoo Finance rate-limits the USD/VND collector, the audit wrapper runs the
 Frankfurter v2 fallback for the recent gap and records the recovered warning
-and provider. Frankfurter supplies a blended reference rate; it is not an SBV
+and provider. The fallback retries transient HTTP/network errors with
+exponential backoff, including rate limits and temporary server errors.
+Frankfurter supplies a blended reference rate; it is not an SBV
 or commercial-bank quote. It does not provide a release timestamp in this
 collector, so fallback events use ingestion time for availability and do not
 resolve historical point-in-time vintage coverage.
@@ -50,18 +52,25 @@ refreshes the current full multi-source nowcast. It does not call source collect
 publish to Kafka. **It does not run automatically when the daily pipeline fails.**
 It has no schedule and must be triggered deliberately in Airflow. A normal daily
 task failure follows that task's retry policy (two retries, five minutes apart);
-it does not start a full-history rebuild. Use the rebuild DAG only for an
-intentional historical replay or a Silver schema/transform migration. It reads
-all available Bronze history, so it can take substantially longer than the
-incremental daily run. If the daily Silver task detects a required migration,
-it fails with an instruction to run this DAG rather than silently doing the
-expensive rebuild inside the daily schedule. After the rebuild succeeds, the
-daily DAG can resume incremental processing.
+it does not start a full-history rebuild. Use the rebuild DAG for an intentional
+historical replay or when you explicitly want to rebuild all Silver/Gold outputs.
+It reads all available Bronze history, so it can take substantially longer than
+the incremental daily run. The daily Silver jobs also detect a schema or
+transform-version change and automatically reconcile Silver from Bronze when
+needed; this migration path is separate from routine task retries. After that
+reconciliation succeeds, daily processing continues from its offset checkpoint.
 
-The most recent verified run was `manual__2026-10-17T08:47:02+00:00`:
-collectors, Kafka publication, Bronze catch-up, both Silver jobs, dbt staging,
-dbt Gold, and the nowcast task all succeeded. The forecast output and its
-interpretation are recorded in `forecasting/README.md`.
+The latest verified daily run was
+`scheduled__2026-12-16T01:00:00+00:00`, which completed successfully on
+2026-12-17. Its USD/VND and NSO CPI release-calendar collectors first
+encountered temporary upstream errors (Yahoo rate limit/Frankfurter HTTP 522
+and NSO DNS resolution failure), then succeeded on Airflow retry. The retry
+collectors now also apply bounded exponential backoff for transient HTTP
+errors. The run's CPI data reached 2026-11, making 2026-12 the one-step target;
+the selected estimator was Full multi-source Ridge. It had zero historical
+training origins with eligible macro-source inputs, so this run is not proof
+of historical lift from the extra sources. See `forecasting/README.md` for
+model roles and evaluation limits.
 
 Bronze receipts are immutable and keyed by Kafka topic, partition, and offset.
 Malformed JSON or events without `event_id` are retained in

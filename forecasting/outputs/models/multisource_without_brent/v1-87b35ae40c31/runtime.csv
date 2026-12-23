@@ -1,2 +1,2 @@
 model,fit_predict_seconds,failed_folds,ineligible_folds,completed_folds,max_fit_predict_seconds,max_rss_kb,script_wall_seconds,strict_vintage_available
-multisource_without_brent,0.44341561400017326,0,1,130,0.012339942000039628,138660,69.13,False
+multisource_without_brent,0.5120586410002943,0,1,132,0.01523673199994846,139856,81.383,False

@@ -13,7 +13,7 @@ Airflow collectors (daily 08:00 Vietnam time)
 The publisher preserves each event envelope and uses its stable `event_id` as
 the Kafka key. It tracks batch hashes in `workspace/kafka-publisher/`, so an
 unchanged batch is not republished on the next daily run. Spark uses a durable
-checkpoint in `workspace/checkpoints/bronze-kafka-events/`; its Delta merge is
+checkpoint in `workspace/checkpoints/bronze-kafka-events-v5/`; its Delta merge is
 safe to replay. Each Bronze row keeps the event JSON, common event fields, and
 Kafka topic/partition/offset metadata.
 

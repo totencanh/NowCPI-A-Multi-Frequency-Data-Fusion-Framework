@@ -18,17 +18,20 @@ source collection and the nowcast are scheduled daily.
 
 ## Research objective
 
-Assess whether high-frequency Brent observations, represented as weekly log
-returns and the latest CPI lag available at run time can support an estimate of
-Vietnam's monthly headline CPI month-over-month inflation for the month after
-the latest actual CPI observation. The workflow runs daily, but the target may
-be a delayed historical month when publication data arrive late.
+Develop and evaluate a multi-frequency, point-in-time feature pipeline for
+estimating Vietnam's monthly headline CPI month-over-month inflation for the
+month after the latest actual CPI observation. Full multi-source Ridge is the
+primary model and combines the latest eligible CPI lag with high-frequency
+market inputs (Brent, USD/VND, and domestic fuel), monthly NSO IIP, and
+missingness indicators. The workflow runs daily, while Kafka-to-Bronze streams
+continuously. The target may be a delayed historical month when source
+publication data arrive late.
 
 ## Current model and data roles
 
 | Data | Frequency | Role in the current work |
 |---|---|---|
-| Vietnam headline CPI | Monthly | Target label and training outcome; latest released monthly CPI MoM is a predictor in the primary model and AR-MIDAS comparison |
+| Vietnam headline CPI | Monthly | Target label/training outcome; latest eligible CPI MoM lag is an input to the primary model and comparison models |
 | Brent price | Daily source, converted to weekly log returns | High-frequency predictors in the multi-source model; also used by AR-MIDAS comparison |
 | USD/VND and domestic fuel prices | Daily | Multi-source model features when eligible at the point-in-time cutoff; also Gold/Power BI analysis |
 | CPI components | Monthly | Gold/Power BI analysis; not currently a primary-model feature |
@@ -56,17 +59,18 @@ It is not guaranteed to be the original public-release time for every source.
 
 ## Evaluation and claims
 
-- Compare AR-MIDAS Ridge with the CPI-only Ridge baseline on the same forecast
-  months and expanding-window splits. Report MAE and RMSE in percentage points;
-  directional accuracy may be supplementary.
+- Treat Full multi-source Ridge as the primary configuration. Compare it on
+  common eligible origins with naive last-CPI, AR(1), CPI-only Ridge, AR-MIDAS,
+  and alternative estimators using MAE/RMSE and paired analysis when sample
+  size permits.
 - Historical source-release vintages are not archived. Historical metrics are
   pseudo-out-of-sample diagnostics using available history, not proof of
   vintage-accurate real-time performance.
-- The rolling-origin MIDAS comparison reports naïve last-CPI, CPI-only Ridge,
-  and AR-MIDAS on identical folds, for both all common months and the latest
-  nine common months. Historical availability uses explicit assumptions
-  (previous CPI by day 15 of the target month; Brent available the following
-  UTC day); those assumptions are not archived official release vintages.
+- Keep strict historical PIT results separate from pseudo-vintage diagnostics
+  that use assumed availability dates. Current historical archives do not
+  provide macro-source vintages for old forecast cutoffs, so sourcewise
+  incremental lift remains unproven; prospective snapshots can build evidence
+  only for future origins.
 - Treat the forecast as an estimate for the target month, not an official CPI
   release. State the target month and data cutoff beside every reported value.
 - Do not call CPI component MoM/YoY values “contributions” to headline CPI
@@ -76,9 +80,11 @@ It is not guaranteed to be the original public-release time for every source.
 
 1. Explain asynchronous ingestion and the Raw/Bronze/Silver/Gold lakehouse.
 2. Show that observations keep frequency and availability context.
-3. Describe the target and AR-MIDAS Ridge design, including the latest
-   available monthly CPI lag and weekly Brent log-return lags.
-4. Compare the model with the CPI-only baseline and state the vintage-data
-   limitation.
-5. Use the remaining Gold data in Power BI as complementary economic
-   monitoring, clearly separate from predictors used by the current model.
+3. Explain multi-frequency feature construction: retain source grains, form
+   weekly/monthly market features, and filter every input by its availability
+   at the forecast cutoff.
+4. Present Full multi-source Ridge as the primary model and compare it with
+   naive, AR(1), CPI-only, and AR-MIDAS baselines; state clearly that current
+   historical vintage gaps prevent a strict claim of incremental source lift.
+5. Use CPI components and other Gold marts in Power BI for complementary
+   economic monitoring, distinguishing predictors from reporting-only data.
